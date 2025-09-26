@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration - YukPOS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="pos-body">
+
+<div class="wrapper">
+    <aside id="sidebar">
+        <div class="sidebar-header"><i class="fas fa-cash-register"></i><h3>YukPOS</h3></div>
+        <ul class="sidebar-nav">
+            <li class="sidebar-item"><a href="dashboard.html" class="sidebar-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="index.html" class="sidebar-link"><i class="fas fa-shopping-cart"></i><span>Sales</span></a></li>
+            <li class="sidebar-item"><a href="products.html" class="sidebar-link"><i class="fas fa-box-open"></i><span>Products</span></a></li>
+            <li class="sidebar-item"><a href="customers.html" class="sidebar-link"><i class="fas fa-users"></i><span>Customers</span></a></li>
+            <li class="sidebar-item"><a href="reports.html" class="sidebar-link"><i class="fas fa-chart-bar"></i><span>Reports</span></a></li>
+            <li class="sidebar-title">SETTINGS</li>
+            <li class="sidebar-item"><a href="add-user.html" class="sidebar-link"><i class="fas fa-user-cog"></i><span>Users / Employees</span></a></li>
+            <li class="sidebar-item active"><a href="configuration.html" class="sidebar-link"><i class="fas fa-cogs"></i><span>Configuration</span></a></li>
+        </ul>
+    </aside>
+
+    <div id="main-content">
+        <header id="header">
+            <button class="btn d-lg-none" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+            <ol class="breadcrumb d-none d-md-flex"><li class="breadcrumb-item active">Configuration</li></ol>
+            <div class="ms-auto"><a href="#" class="user-dropdown"><i class="fas fa-user-circle"></i><span>Admin</span></a></div>
+        </header>
+
+        <main class="content-area container-fluid">
+            <h2 class="page-title">Configuration</h2>
+
+            <ul class="nav nav-tabs" id="configTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="toko-tab" data-bs-toggle="tab" data-bs-target="#toko-tab-pane" type="button">
+                        <i class="fas fa-store me-2"></i>Informasi Toko
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="struk-tab" data-bs-toggle="tab" data-bs-target="#struk-tab-pane" type="button">
+                        <i class="fas fa-receipt me-2"></i>Struk & Pajak
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pembayaran-tab" data-bs-toggle="tab" data-bs-target="#pembayaran-tab-pane" type="button">
+                        <i class="fas fa-credit-card me-2"></i>Metode Pembayaran
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="configTabContent">
+                <div class="tab-pane fade show active" id="toko-tab-pane">
+                    <div class="card pos-card mt-3"><div class="card-body">
+                        <h5 class="card-title mb-4">Pengaturan Toko</h5>
+                        <form class="config-form">
+                            <div class="mb-3"><label class="form-label">Nama Toko</label><input type="text" class="form-control" value="YukCoding Store"></div>
+                            <div class="mb-3"><label class="form-label">Alamat</label><textarea class="form-control" rows="3">Jl. Pemuda No. 1, Jakarta Pusat</textarea></div>
+                            <div class="mb-3"><label class="form-label">No. Telepon</label><input type="text" class="form-control" value="021-12345678"></div>
+                            <div class="mb-3"><label class="form-label">Logo Toko (untuk struk)</label><input class="form-control" type="file"></div>
+                            <div class="text-end mt-4"><button type="submit" class="btn btn-primary">Simpan Pengaturan</button></div>
+                        </form>
+                    </div></div>
+                </div>
+                <div class="tab-pane fade" id="struk-tab-pane">
+                    <div class="card pos-card mt-3"><div class="card-body">
+                        <h5 class="card-title mb-4">Pengaturan Struk & Pajak</h5>
+                        <form class="config-form">
+                            <div class="mb-3"><label class="form-label">Header Struk</label><input type="text" class="form-control" value="Terima Kasih Telah Berbelanja!"></div>
+                            <div class="mb-3"><label class="form-label">Footer Struk</label><textarea class="form-control" rows="2">Barang yang sudah dibeli tidak dapat ditukar/dikembalikan.</textarea></div>
+                            <div class="form-check form-switch my-4"><input class="form-check-input" type="checkbox" id="taxSwitch" checked><label class="form-check-label" for="taxSwitch">Aktifkan Pajak (PPN)</label></div>
+                            <div class="mb-3"><label class="form-label">Persentase Pajak (%)</label><input type="number" class="form-control" value="11"></div>
+                            <div class="text-end mt-4"><button type="submit" class="btn btn-primary">Simpan Pengaturan</button></div>
+                        </form>
+                    </div></div>
+                </div>
+                <div class="tab-pane fade" id="pembayaran-tab-pane">
+                    <div class="card pos-card mt-3"><div class="card-body">
+                        <h5 class="card-title mb-4">Metode Pembayaran yang Diterima</h5>
+                        <form class="config-form">
+                           <div class="row">
+                               <div class="col-md-6">
+                                   <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="payCash" checked><label class="form-check-label" for="payCash">Cash</label></div>
+                                   <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="payDebit" checked><label class="form-check-label" for="payDebit">Debit Card</label></div>
+                                   <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="payCredit" checked><label class="form-check-label" for="payCredit">Credit Card</label></div>
+                               </div>
+                               <div class="col-md-6">
+                                   <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="payQris" checked><label class="form-check-label" for="payQris">QRIS</label></div>
+                                   <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="payGopay"><label class="form-check-label" for="payGopay">GoPay</label></div>
+                                   <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="payOvo"><label class="form-check-label" for="payOvo">OVO</label></div>
+                               </div>
+                           </div>
+                           <div class="text-end mt-4"><button type="submit" class="btn btn-primary">Simpan Pengaturan</button></div>
+                        </form>
+                    </div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3"><div id="liveToast" class="toast" role="alert"><div class="toast-header"><strong class="me-auto text-success"><i class="fas fa-check-circle me-2"></i>Success</strong><button type="button" class="btn-close" data-bs-dismiss="toast"></button></div><div class="toast-body"></div></div></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
